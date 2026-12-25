@@ -1,0 +1,6 @@
+{
+  "name": "CODEFREE",
+  "description": "An extensible AI-powered autonomous coding IDE with virtual workspace, Monaco Editor, multi-file diffs, Kiro-style project planning, diagnostics, sandboxed tests, Git snapshots, and Gemini agent orchestration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

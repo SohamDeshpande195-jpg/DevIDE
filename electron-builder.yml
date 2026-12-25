@@ -1,0 +1,45 @@
+appId: com.codefree.ai
+productName: CODEFREE
+copyright: Copyright © CODEFREE
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - "!node_modules/**/*"
+
+extraResources:
+  - from: node_modules/esbuild
+    to: app.asar.unpacked/node_modules/esbuild
+    filter:
+      - "**/*"
+  - from: node_modules/@esbuild/win32-x64
+    to: app.asar.unpacked/node_modules/@esbuild/win32-x64
+    filter:
+      - "**/*"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "CODEFREE-Setup-${version}.${ext}"
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CODEFREE
+  deleteAppDataOnUninstall: false
+
+asar: true
+asarUnpack:
+  - "dist/**/*"
+  - "dist-electron/server.cjs"
+  - "node_modules/esbuild/**/*"
+  - "node_modules/@esbuild/**/*"
